@@ -10,7 +10,7 @@
   </tr>
   <tr>
     <td><b>대상학년</b></td><td>2학년</td>
-    <td><b>이수구분</b></td><td>전공필수</td>
+    <td><b>이수구분</b></td><td>전공필수<sup><a href="#footnote-1" id="ref-1">[1]</a></sup></td>
   </tr>
   <tr>
     <td><b>과목유형</b></td><td>이론강의</td>
@@ -28,6 +28,9 @@
     <td><b>취득평점</b></td><td>A+(4.5)</td>
   </tr>
 </table>
+<p id="footnote-1">
+  <a href="#ref-1">[1]</a> 성적증명서 상 이수구분: 융합전공(사이버보안융합전공)
+</p>
 
 `Readme.txt`에 동일한 내용이 재구성되어 작성되었습니다. (과제 제출용)
 
