@@ -1,14 +1,14 @@
 <?php
     include '../db/connect.php';
 
-    # SUBQUERY: 상댓값으로 '새로 들어온 도서' 결정
+    # SUBQUERY: Determine 'newly arrived books' based on the average upload date
     $stmt = $connect->prepare("SELECT * FROM bookinfo
         WHERE DATEDIFF(uploaded, NOW()) <= (
             SELECT AVG(DATEDIFF(uploaded, NOW()))
             FROM bookinfo
         )"
     );
-    $stmt->execute();    
+    $stmt->execute();
     $result = $stmt->get_result();
     $stmt->close();
     $is_admin = ($_COOKIE['userlevel'] ?? "") === 'admin';
@@ -44,24 +44,24 @@
                     <tr>
                     <td>
                         <?php if ($is_admin): ?>
-                            <a href='/manage/about.php?isbn=<? echo $row['isbn'] ?>'>
+                            <a href='/manage/about.php?isbn=<?php echo $row['isbn'] ?>'>
                         <?php else: ?>
-                            <a href='/books/about.php?isbn=<? echo $row['isbn'] ?>'>
+                            <a href='/books/about.php?isbn=<?php echo $row['isbn'] ?>'>
                         <?php endif; ?>
-                        <span class='book_title'><? echo $row['title'] ?></span>
+                        <span class='book_title'><?php echo $row['title'] ?></span>
                         </a>
                     </td>
-                    <td><? echo $row['author'] ?></td>
-                    <td><? echo $row['publisher'] ?></td>
+                    <td><?php echo $row['author'] ?></td>
+                    <td><?php echo $row['publisher'] ?></td>
                     <?php if (empty($row['takenby'])): ?>
                         <?php if (isset($_COOKIE['userlevel'])): ?>
                             <td class="available">이용 가능</td>
-                        <? else: ?>
+                        <?php else: ?>
                             <td>로그인 필요</td>
-                        <? endif; ?>
-                    <? else: ?>
+                        <?php endif; ?>
+                    <?php else: ?>
                         <td>대출중</td>
-                    <? endif ?>
+                    <?php endif ?>
                     </tr>
             <?php endwhile ?>
             </table>

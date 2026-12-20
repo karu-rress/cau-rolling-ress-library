@@ -138,7 +138,7 @@ export function modify() {
     if (!ok) {
         return;
     }
-    
+
     const urlParams = new URLSearchParams(window.location.search);
     const isbnParam = urlParams.get('isbn');
     if (isbnParam == null) {

@@ -1,5 +1,5 @@
 <?php
-    # 로그인이 되지 않은 상태에서 강제로 접속하는 것을 차단합니다.
+    # Block unauthorized access attempts when not logged in.
     if (isset($_COOKIE['userlevel']) == false) {
         http_response_code(403);
         die('403 Forbidden');
@@ -9,7 +9,7 @@
 
     $stmt = $connect->prepare("SELECT * FROM bookinfo WHERE takenby = ?");
     $stmt->bind_param('s', $_COOKIE['userlevel']);
-    $stmt->execute();    
+    $stmt->execute();
     $result = $stmt->get_result();
     $stmt->close();
 
@@ -46,19 +46,19 @@
                 <?php while ($row = $result->fetch_array()): ?>
                     <tr>
                     <td><label class="checkBoxContainer">
-                        <input type="checkbox" name="books[]" value="<? echo $row['isbn'] ?>" />
+                        <input type="checkbox" name="books[]" value="<?php echo $row['isbn'] ?>" />
                     </label></td>
                     <td>
                         <?php if ($is_admin): ?>
-                        <a href='/manage/about.php?isbn=<? echo $row['isbn'] ?>'>
+                        <a href='/manage/about.php?isbn=<?php echo $row['isbn'] ?>'>
                         <?php else: ?>
-                        <a href='/books/about.php?isbn=<? echo $row['isbn'] ?>'>
+                        <a href='/books/about.php?isbn=<?php echo $row['isbn'] ?>'>
                         <?php endif; ?>
-                        <span class='book_title'><? echo $row['title'] ?></span>
+                        <span class='book_title'><?php echo $row['title'] ?></span>
                         </a>
                     </td>
-                    <td><? echo $row['author'] ?></td>
-                    <td><? echo $row['publisher'] ?></td>
+                    <td><?php echo $row['author'] ?></td>
+                    <td><?php echo $row['publisher'] ?></td>
                     </tr>
                 <?php endwhile ?>
                 </table>

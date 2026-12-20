@@ -7,7 +7,7 @@
 <?php
     include './connect.php';
 
-    # 입력값이 비었는지는 Client (signin.html) 단에서 구현
+    # Checkong if the value is empty is implemented on the Client (signin.html) side
     $id = $_POST["signup_id"];
 
     $stmt = $connect->prepare("SELECT * FROM userinfo WHERE id = ?");

@@ -1,7 +1,7 @@
 <?php
     include '../db/connect.php';
     $isbn = $_GET['isbn'];
-    
+
     $stmt = $connect->prepare("SELECT * FROM bookinfo WHERE isbn = ?");
     $stmt->bind_param('i', $isbn);
     $stmt->execute();
@@ -9,7 +9,7 @@
     $row = $result->fetch_array();
     $stmt->close();
 
-    # 주소창으로 잘못된 접근을 할 시 차단
+    # Block direct access to this page
     if (isset($row['isbn']) === false) {
         http_response_code(404);
         die('404 Not found');
@@ -33,14 +33,14 @@
     <nav include-html="/htmls/nav.html"></nav>
     <article>
     <h1>Book Info</h1>
-    <form name="frm_content" method="post" action="../db/update.php?isbn=<? echo $isbn ?>">
-        <input type="text" name="isbn" class="box" placeholder="ISBN" value="<? echo $row['isbn'] ?>">
-        <input type="text" name="title" class="box" placeholder="제목" value="<? echo $row['title'] ?>">
-        <input type="text" name="author" class="box" placeholder="저자" value="<? echo $row['author'] ?>">
-        <input type="text" name="publisher" class="box" placeholder="출판사" value="<? echo $row['publisher'] ?>">
-        <input type="text" name="takenby" class="box" placeholder="대출자 ID (공란: 대출 가능)" value="<? echo $row['takenby'] ?>">
+    <form name="frm_content" method="post" action="../db/update.php?isbn=<?php echo $isbn ?>">
+        <input type="text" name="isbn" class="box" placeholder="ISBN" value="<?php echo $row['isbn'] ?>">
+        <input type="text" name="title" class="box" placeholder="제목" value="<?php echo $row['title'] ?>">
+        <input type="text" name="author" class="box" placeholder="저자" value="<?php echo $row['author'] ?>">
+        <input type="text" name="publisher" class="box" placeholder="출판사" value="<?php echo $row['publisher'] ?>">
+        <input type="text" name="takenby" class="box" placeholder="대출자 ID (공란: 대출 가능)" value="<?php echo $row['takenby'] ?>">
         <div><input type="submit" class="actionbutton" value="수정"><input type="button" class="actionbutton" value="삭제">
-        <select name="modes" id="modes" isbn="<? echo $row['isbn'] ?>">
+        <select name="modes" id="modes" isbn="<?php echo $row['isbn'] ?>">
             <option value="adminMode">관리자 모드</option>
             <option value="userMode">사용자 모드</option>
         </select>

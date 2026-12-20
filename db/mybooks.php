@@ -33,7 +33,6 @@
 
     echo '<script>alert("성공적으로 반납되었습니다.");
         location.href = "/account/mypage.php";</script>';
-    
 ?>
 </body>
 </html>

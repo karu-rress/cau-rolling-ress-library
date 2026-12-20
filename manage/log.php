@@ -1,14 +1,14 @@
 <?php
-    # 관리자가 아닌데 강제로 접근한다면 접속 차단
+    # Block access if the user is not an admin
     if (($_COOKIE['userlevel'] ?? "") !== "admin") {
         http_response_code(403);
         die('403 Forbidden');
     }
-    
+
     include '../db/connect.php';
 
     $stmt = $connect->prepare("SELECT * FROM log");
-    $stmt->execute();    
+    $stmt->execute();
     $result = $stmt->get_result();
     $stmt->close();
 

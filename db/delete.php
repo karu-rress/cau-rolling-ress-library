@@ -15,13 +15,13 @@
 
     if ($stmt->affected_rows === 0) {
         $stmt->close();
-        echo '<script>alert("존재하지 않는 ISBN이거나 삭제 과정에서 오류가 발생했습니다.");
-        location.href = "/manage/about.php?isbn=' . $isbn .'";</script>';
+        echo "<script>alert('존재하지 않는 ISBN이거나 삭제 과정에서 오류가 발생했습니다.');
+            location.href = '/manage/about.php?isbn={$isbn}';</script>";
     }
     else {
         addlog($connect, $isbn, 'admin', 'delete');
         $stmt->close();
-    echo '<script>alert("성공적으로 삭제되었습니다."); 
+    echo '<script>alert("성공적으로 삭제되었습니다.");
         location.href = "/books/all.php";</script>';
     }
 ?>

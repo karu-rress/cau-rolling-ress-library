@@ -16,7 +16,6 @@ showIfById('admin', 'manage');
 showIfByClass('*', 'user');
 showIfByClass('*', 'user_loggedin');
 const click = 'click';
-// If logout button clicked << 이거 잠깐 삭제함
 (_a = document.querySelector("button.user_loggedin")) === null || _a === void 0 ? void 0 : _a.addEventListener(click, function () {
     // expires cookie to be deleted
     document.cookie = "userlevel=;path=/;expires=Thu, 01 Jan 1970 00:00:01 GMT";

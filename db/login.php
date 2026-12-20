@@ -7,7 +7,7 @@
 <?php
     include 'connect.php';
 
-    # 입력값이 비었는지는 Client (signin.html) 단에서 구현
+    # Checking if the input value is empty is implemented on the client side (signin.html).
     $id = $_POST['signin_id'];
 
     # SQL injection prevention method.
@@ -20,7 +20,7 @@
     $stmt->close();
     $num = $result->num_rows;
 
-    // Record가 존재하는가?
+    // Record exists?
     if (!$num) {
         echo "<script>
         alert('존재하지 않는 ID입니다.\\n회원가입을 해주세요.');
@@ -33,8 +33,8 @@
         location.href = '/account/signin.html';</script>";
     }
     else {
-    echo '<script>document.cookie = "userlevel=' . $id . '; path=/";
-        location.href = "/index.html";</script>';
+        echo "<script>document.cookie = 'userlevel={$id}; path=/';
+        location.href = '/index.html';</script>";
     }
 ?>
 </body>

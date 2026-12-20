@@ -34,7 +34,7 @@ You are going to logged in to root. Please wait...
 ======================COPY COMMANDS BLOW=========================
 
 mysql > )" "CREATE DATABASE library default character set utf8; "
-"CREATE USER 'server'@'localhost' IDENTIFIED BY '20234748'; "
+"CREATE USER 'server'@'localhost' IDENTIFIED BY '2023ABCD'; "
 "GRANT ALL PRIVILEGES ON library.* to 'server'@'localhost'; "
 "GRANT RELOAD, SUPER, PROCESS ON *.* TO 'server'@'localhost'; "
 "GRANT CREATE, INSERT, DROP, UPDATE ON mysql.backup_progress TO 'server'@'localhost'; "

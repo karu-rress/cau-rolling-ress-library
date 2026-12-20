@@ -2,7 +2,7 @@
     include '../db/connect.php';
 
     $stmt = $connect->prepare("SELECT * FROM bookinfo");
-    $stmt->execute();    
+    $stmt->execute();
     $result = $stmt->get_result();
     $stmt->close();
 
@@ -39,26 +39,26 @@
                     <tr>
                     <td>
                         <?php if ($is_admin): ?>
-                            <a href='/manage/about.php?isbn=<? echo $row['isbn'] ?>'>
+                            <a href='/manage/about.php?isbn=<?php echo $row['isbn'] ?>'>
                         <?php else: ?>
-                            <a href='/books/about.php?isbn=<? echo $row['isbn'] ?>'>
+                            <a href='/books/about.php?isbn=<?php echo $row['isbn'] ?>'>
                         <?php endif; ?>
-                        <span class='book_title'><? echo $row['title'] ?></span>
+                        <span class='book_title'><?php echo $row['title'] ?></span>
                         </a>
                     </td>
-                    <td><? echo $row['author'] ?></td>
-                    <td><? echo $row['publisher'] ?></td>
+                    <td><?php echo $row['author'] ?></td>
+                    <td><?php echo $row['publisher'] ?></td>
                     <?php if (empty($row['takenby'])): ?>
                         <?php if (isset($_COOKIE['userlevel'])): ?>
                             <td class="available">이용 가능</td>
-                        <? else: ?>
+                        <?php else: ?>
                             <td>로그인 필요</td>
-                        <? endif; ?>
-                    <? else: ?>
+                        <?php endif; ?>
+                    <?php else: ?>
                         <td>대출중</td>
-                    <? endif ?>
+                    <?php endif ?>
                     </tr>
-            <? endwhile ?>
+            <?php endwhile ?>
             </table>
             <br><br><br>
     </div>
